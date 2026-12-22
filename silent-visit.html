@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta name="baidu-site-verification" content="codeva-XnTW8V433s" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看望她 · 重闻里 Echo Lane</title>
+<link rel="canonical" href="https://www.chongwenli.cn/silent-visit.html">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{ --wood:#c9a063; --wood-d:#a87c45; --ink:#3b3128; --ink-soft:#6f6152; --cream:#faf6ee; --gold:#D9B978; --green:#2e5a4a; }
+*{ box-sizing:border-box; }
+body{ margin:0; min-height:100vh; background:#241f1b;
+      font-family:-apple-system,"PingFang SC","Songti SC",serif; display:flex; flex-direction:column; align-items:center; }
+
+/* ===== 桌面屏放大 ===== */
+.screen-wrap{ width:100%; max-width:1160px; margin:0 auto; }
+.screen{ width:100%; background:var(--cream); overflow:hidden; position:relative; display:flex; flex-direction:column;
+          box-shadow:0 0 0 1px rgba(255,255,255,.06); }
+
+/* ===== 看望仪式感 ===== */
+.visit-ritual{ padding:14px 18px 4px; text-align:center; background:linear-gradient(180deg,rgba(250,248,245,.92),rgba(250,248,245,0)); }
+.visit-ritual .greeting{ font-size:16px; font-weight:500; color:var(--ink); letter-spacing:1px; margin-bottom:5px; opacity:.95; }
+.visit-ritual .visit-time{ font-size:12px; color:var(--ink-soft); letter-spacing:.5px; }
+
+/* ===== 顶部栏 ===== */
+.topbar{ height:52px; display:flex; align-items:center; justify-content:space-between;
+         padding:0 16px; background:rgba(255,255,255,.72); border-bottom:1px solid #e9dfcd;
+         font-size:15px; color:var(--ink-soft); }
+.topbar b{ color:var(--ink); font-weight:600; letter-spacing:1px; font-size:16px; }
+.topbar .leave-link{ border:1px solid #c8b18b; background:rgba(255,255,255,.85); padding:7px 20px; border-radius:999px;
+                     font-family:inherit; font-size:17px; color:var(--ink); font-weight:500;
+                     letter-spacing:1.5px; cursor:pointer; transition:all .2s; }
+.topbar .leave-link:hover{ background:var(--green); border-color:var(--green); color:#f7fbf9; }
+
+/* ===== 场景区：墙 + 桌面 ===== */
+.stage{ position:relative; flex:1 1 auto; min-height:800px; }
+.wall-bg{ position:absolute; inset:0; background:linear-gradient(180deg,#f6ecdc 0%,#ecdfc8 46%,#e2d2b6 100%); }
+.wall-bg:after{ content:""; position:absolute; left:-30%; top:-42%; width:150%; height:96%;
+                background:radial-gradient(closest-side,rgba(255,246,224,.95),rgba(255,246,224,0) 70%);
+                pointer-events:none; /* 光斑向上溢出会盖住顶栏按钮，挡住真实点击（2026-09-22 修） */ }
+.desk{ position:absolute; left:0; right:0; bottom:0; height:350px;
+       background:linear-gradient(180deg,#e7d4ad 0%,#d9bf90 26%,#c9a063 62%,#b8914f 100%); }
+.desk:before{ content:""; position:absolute; left:0; right:0; top:0; height:7px;
+              background:linear-gradient(180deg,rgba(255,247,225,.85),rgba(255,247,225,0)); }
+.desk:after{ content:""; position:absolute; inset:0; opacity:.26;
+             background:repeating-linear-gradient(92deg,rgba(120,88,45,.16) 0 2px,rgba(120,88,45,0) 2px 9px); }
+
+/* ===== 金相框照片 ===== */
+.frame{ position:absolute; left:50%; transform:translateX(-50%); top:-38px; /* 累计上移60px */
+        background:linear-gradient(145deg,#dcb87c,#b98f57); padding:9px; border-radius:4px;
+        box-shadow:0 14px 26px rgba(95,68,32,.34), inset 0 0 0 1px rgba(255,255,255,.28); z-index:2; }
+.frame .inner{ background:#fdfaf4; padding:6px; box-shadow:inset 0 2px 6px rgba(120,95,60,.22); }
+.frame .pic{ width:492px; height:550px; object-fit:cover; background:#ccc center/cover no-repeat; display:block; }
+
+/* ===== 瓶花 ===== */
+.vase-area{ position:absolute; left:47px; top:284px; height:260px; z-index:3; }
+.vase-area img{ display:block; width:auto; height:260px; transition:transform .35s ease; }
+.vase-area.pop img{ transform:scale(1.07); }
+.vase-shadow{ position:absolute; left:120px; top:520px; width:116px; height:20px; border-radius:50%;
+              background:radial-gradient(closest-side,rgba(90,64,32,.35),rgba(90,64,32,0)); z-index:1; }
+
+/* ===== 花收到标签 (替换 card-white) ===== */
+.flower-tag{ position:absolute; left:42px; top:340px; z-index:3; /* 移到花瓶另一侧（左侧） */
+             padding:4px 10px; border-radius:4px; background:rgba(255,253,247,.94);
+             border:1px solid #d9cbb4; color:#6f6152; font-size:16px; letter-spacing:.3px;
+             box-shadow:0 3px 8px rgba(95,68,32,.2); white-space:nowrap; }
+.flower-tag b{ color:var(--green); }
+
+/* ===== 心意金木箱 (替换 card-brown) ===== */
+.gift-box{ position:absolute; right:28px; top:434px; width:276px; z-index:3;
+           background:linear-gradient(180deg,#c89a5e,#a97c43);
+           box-shadow:0 8px 16px rgba(110,80,40,.34), inset 0 0 0 1px rgba(255,255,255,.25);
+           border-radius:8px; padding:8px 10px 5px; text-align:center; line-height:1.2; }
+.gift-box .slot{ height:6px; border-radius:3px; background:#7d5a2c; opacity:.55; margin:0 28px 8px; }
+.gift-box .label{ font-size:16px; color:#fff7e8; letter-spacing:.5px; }
+.gift-box .amount{ font-size:32px; color:#fffdf7; font-weight:600; letter-spacing:1px; margin:3px 0; }
+.gift-box .sub{ font-size:14px; color:#f6e6cc; margin-top:2px; }
+
+/* ===== 从前的照片 (底部胶片条) ===== */
+.photo-strip{ position:absolute; left:0; right:0; bottom:20px; z-index:3;
+              padding:0 24px; background:linear-gradient(180deg,rgba(250,246,238,.2),rgba(250,246,238,.95)); }
+.photo-strip .lbl{ font-size:22px; color:#8a7a60; letter-spacing:.8px; margin:0 0 10px; }
+.photo-strip .thumbs{ display:flex; gap:12px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.photo-strip .thumbs::-webkit-scrollbar{ display:none; }
+.photo-strip .th{ flex:0 0 auto; width:160px; text-align:center; cursor:pointer; transition:all .25s; }
+.photo-strip .th:hover{ transform:translateY(-4px); }
+.photo-strip .th .pic{ height:140px; background:#ddd center/cover no-repeat; border:3px solid #d9b478;
+                        border-radius:2px; box-shadow:0 4px 10px rgba(95,68,32,.26); position:relative; }
+.photo-strip .th.active .pic{ border-color:#8c6a2c; box-shadow:0 0 0 1px #d9b978, 0 4px 10px rgba(95,68,32,.26); }
+.photo-strip .th small{ display:block; font-size:18px; color:#8a7a60; margin-top:6px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* 底部对称双键：左=心意说明（原思念键位置），右=把你的思念写下来（对齐下方"写留言"）
+   高度与原思念键一致(46px)，照片墙整体高度不变，不影响主照片位置 */
+.photo-strip .strip-actions{ display:flex; gap:16px; margin:12px 4px 0; }
+.photo-strip .strip-actions > *{ flex:1 1 0; }
+.photo-strip .strip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px;
+                         height:46px; padding:10px 8px; border:1px dashed #c8b18b; border-radius:999px;
+                         background:rgba(255,255,255,.55); font-size:18px; color:#8a7a60;
+                         letter-spacing:.8px; cursor:pointer; transition:all .2s; font-family:inherit; }
+.photo-strip .strip-btn:hover{ background:#fff; color:#6f5c40; border-color:#a8895e; }
+
+/* ===== 照片放大查看（不更换主照片） ===== */
+.photo-lightbox{ position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center;
+                 background:rgba(28,22,16,.88); cursor:zoom-out; }
+.photo-lightbox.show{ display:flex; }
+.photo-lightbox .box{ text-align:center; max-width:88vw; }
+.photo-lightbox img{ max-width:88vw; max-height:74vh; border:4px solid #d9b478; border-radius:6px;
+                     background:#fff; box-shadow:0 12px 48px rgba(0,0,0,.5); }
+.photo-lightbox .cap{ margin-top:14px; font-size:17px; color:#f3e9d8; letter-spacing:.8px; line-height:1.5; }
+.photo-lightbox .hint{ margin-top:8px; font-size:12px; color:rgba(243,233,216,.55); letter-spacing:.5px; }
+
+/* ===== 底部操作栏 ===== */
+.bottombar{ flex:0 0 80px; display:flex; align-items:center; gap:16px; padding:0 28px;
+            background:rgba(255,255,255,.88); border-top:1px solid #e9dfcd; z-index:5; }
+.bottombar button{ flex:1 1 0; padding:16px 8px; font-size:16px; border-radius:999px; border:1px solid #d9cbb4;
+                   background:#fff; color:var(--ink); letter-spacing:.5px; font-family:inherit; cursor:pointer; transition:all .2s; }
+.bottombar button:hover{ background:#f5f0e6; }
+.bottombar button.pri{ background:var(--green); border-color:var(--green); color:#f7fbf9; }
+.bottombar button.pri:hover{ background:#24503f; }
+
+/* ===== 带 ± 数量的按键（献花 / 心意金） ===== */
+.stepper{ flex:1 1 0; display:flex; align-items:stretch; border-radius:999px; overflow:hidden;
+          border:1px solid #d9cbb4; background:#fff; }
+.stepper.pri{ background:var(--green); border-color:var(--green); }
+.stepper .sv{ flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:4px;
+              font-size:16px; letter-spacing:.5px; color:var(--ink); white-space:nowrap;
+              background:transparent; border:none; border-radius:0; }
+.stepper.pri .sv{ color:#f7fbf9; }
+.stepper .sv:hover{ background:transparent; }
+.stepper .sv b{ font-size:20px; font-weight:600; min-width:34px; text-align:center; }
+.stepper .pm{ flex:0 0 56px; border:none; background:rgba(0,0,0,.06); font-size:24px; line-height:1;
+              color:inherit; cursor:pointer; font-family:inherit; transition:background .15s; }
+.stepper.pri .pm{ background:rgba(255,255,255,.14); color:#f7fbf9; }
+.stepper .pm:hover{ background:rgba(0,0,0,.12); }
+.stepper.pri .pm:hover{ background:rgba(255,255,255,.26); }
+.stepper .pm:active{ transform:scale(.94); }
+
+/* ===== 购物清单条（浮动结算入口 · 与样板间一致） ===== */
+.cart-bar{ position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:65; display:none; align-items:center; gap:14px;
+           background:rgba(28,52,44,.96); color:#faf9f4; padding:14px 24px; border-radius:999px;
+           box-shadow:0 10px 30px rgba(0,0,0,.25); font-size:16px; letter-spacing:1px; }
+.cart-info b{ color:#f0c96a; }
+.cart-checkout{ border:none; border-radius:999px; padding:10px 26px; font-size:15px; letter-spacing:2px; cursor:pointer;
+                background:#f0c96a; color:#3c3a2e; font-weight:600; font-family:inherit; }
+.cart-checkout:hover{ background:#f7d78a; }
+
+/* ===== 结算清单弹窗（与样板间一致） ===== */
+.pay-sheet{ position:fixed; inset:0; z-index:110; display:none; align-items:center; justify-content:center; background:rgba(28,52,44,.45); }
+.pay-sheet.show{ display:flex; }
+.pay-card{ width:min(430px, 92vw); background:#fff; border-radius:18px; padding:28px 26px; text-align:center;
+           box-shadow:0 20px 60px rgba(0,0,0,.25); }
+.pay-title{ font-size:18px; font-weight:600; letter-spacing:2px; color:var(--ink); margin:0 0 14px; }
+.pay-list{ text-align:left; border-top:1px solid #f0ead8; border-bottom:1px solid #f0ead8; padding:10px 2px; margin-bottom:14px; }
+.pay-row{ display:flex; justify-content:space-between; font-size:15px; color:var(--ink); padding:8px 2px; }
+.pay-row .p-price{ color:#b8860b; font-weight:600; margin-left:12px; white-space:nowrap; }
+.pay-amount{ font-size:14px; color:var(--ink-soft); margin:0 0 18px; text-align:right; }
+.pay-amount b{ color:#b8860b; font-size:26px; margin-left:6px; }
+.pay-ok{ width:100%; padding:14px 0; font-size:16px; border:none; border-radius:999px; background:var(--green); color:#f7fbf9;
+         cursor:pointer; font-family:inherit; letter-spacing:2px; }
+.pay-ok:hover{ background:#24503f; }
+.pay-cancel{ border:none; background:none; color:#a89a86; font-size:14px; letter-spacing:2px; margin-top:12px; cursor:pointer; font-family:inherit; }
+.pay-note{ display:block; margin-top:14px; color:#a89a86; font-size:12px; letter-spacing:1px; line-height:1.6; }
+
+/* ===== 演示版标识（正式支付上线后可移除） ===== */
+.demo-tag{ display:inline-block; vertical-align:middle; margin-left:8px; padding:2px 9px; border-radius:999px;
+           background:#f3ece0; color:#a08050; font-size:11px; font-weight:600; letter-spacing:1px; }
+.demo-flag{ padding:3px 10px; border-radius:999px; background:rgba(240,201,106,.18); color:#f0c96a;
+            font-size:11px; letter-spacing:1px; border:1px solid rgba(240,201,106,.45); white-space:nowrap; }
+
+/* ===== 留言板（弹窗卡片式） ===== */
+.msg-panel{ display:none; position:absolute; left:8px; right:8px; bottom:78px; z-index:8;
+            background:#fff; border-radius:14px; padding:14px 16px;
+            box-shadow:0 8px 30px rgba(0,0,0,.18); border:1px solid #e9dfcd; }
+.msg-panel.show{ display:block; }
+.msg-panel textarea{ width:100%; border:1px solid #e5dfd0; border-radius:10px; padding:10px 12px; font-size:13px;
+                     color:var(--ink); resize:none; font-family:inherit; box-sizing:border-box; }
+.msg-panel textarea::placeholder{ color:var(--ink-soft); }
+.msg-panel .msg-actions{ display:flex; gap:8px; margin-top:8px; }
+.msg-panel .msg-send{ background:var(--green); color:#fff; border:none; border-radius:18px; padding:8px 18px; font-size:13px; cursor:pointer; font-family:inherit; }
+.msg-panel .msg-send:hover{ background:#24503f; }
+.msg-panel .msg-cancel{ background:#fff; color:var(--ink-soft); border:1px solid #e5dfd0; border-radius:18px; padding:8px 18px; font-size:13px; cursor:pointer; font-family:inherit; }
+.msg-display{ display:none; margin-top:8px; padding:8px 10px; border-radius:8px; background:#faf8f5; border-left:3px solid var(--gold); font-size:13px; color:var(--ink); }
+.msg-display .msg-time{ font-size:11px; color:var(--ink-soft); margin-top:3px; }
+
+/* ===== 对话面板（弹窗卡片式） ===== */
+.chat-panel{ display:none; position:absolute; left:8px; right:8px; bottom:78px; z-index:8;
+            background:#fff; border-radius:14px; padding:16px;
+            box-shadow:0 8px 30px rgba(0,0,0,.18); border:1px solid #e9dfcd; }
+.chat-panel.show{ display:block; }
+.chat-header{ text-align:center; margin-bottom:12px; }
+.chat-header .chat-title{ font-size:15px; color:var(--ink); letter-spacing:.8px; }
+.chat-header .chat-subtitle{ font-size:12px; color:var(--ink-soft); margin-top:4px; }
+.chat-input-area{ margin-bottom:12px; }
+.chat-input{ width:100%; border:1px solid #e5dfd0; border-radius:10px; padding:10px 12px; font-size:13px;
+              color:var(--ink); resize:none; font-family:inherit; box-sizing:border-box; min-height:44px; }
+.chat-input::placeholder{ color:var(--ink-soft); }
+.chat-actions{ display:flex; gap:8px; margin-bottom:12px; }
+.chat-send{ background:var(--green); color:#fff; border:none; border-radius:18px; padding:8px 18px; font-size:13px; cursor:pointer; font-family:inherit; }
+.chat-send:hover{ background:#24503f; }
+.chat-cancel{ background:#fff; color:var(--ink-soft); border:1px solid #e5dfd0; border-radius:18px; padding:8px 18px; font-size:13px; cursor:pointer; font-family:inherit; }
+.chat-messages{ max-height:180px; overflow-y:auto; -webkit-overflow-scrolling:touch; border-top:1px dashed #e5dfd0; padding-top:8px; }
+.chat-message{ margin-bottom:8px; padding:8px 10px; border-radius:8px; font-size:13px; line-height:1.4; }
+.chat-message.user{ background:#f0f7f5; border-left:3px solid var(--green); color:var(--ink); }
+.chat-message.grandma{ background:#faf8f5; border-left:3px solid var(--gold); color:var(--ink); }
+.chat-message-content{ margin-bottom:4px; }
+.chat-message-time{ font-size:11px; color:var(--ink-soft); margin-top:3px; }
+.chat-message:last-child{ margin-bottom:0; }
+
+/* ===== 思念翻查（留言长期保留） ===== */
+.msg-history-head{ display:none; margin-top:10px; font-size:12px; color:var(--ink-soft); letter-spacing:.5px; }
+.msg-history-head.show{ display:block; }
+.msg-history{ display:none; margin-top:6px; max-height:180px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+              border-top:1px dashed #e5dfd0; padding-top:6px; }
+.msg-history.show{ display:block; }
+.msg-history .mi{ padding:7px 10px; margin-bottom:6px; border-radius:8px; background:#faf8f5; border-left:3px solid var(--gold); }
+.msg-history .mi .t{ font-size:13.5px; color:var(--ink); line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+.msg-history .mi .d{ font-size:11px; color:var(--ink-soft); margin-top:3px; }
+.msg-history .mi:last-child{ margin-bottom:0; }
+
+/* ===== 提示条 ===== */
+.toast-tip{ position:fixed; left:50%; bottom:34px; transform:translate(-50%,20px);
+            background:rgba(54,44,32,0.92); color:#fff; font-size:14px; letter-spacing:.5px;
+            padding:12px 20px; border-radius:24px; box-shadow:0 8px 24px rgba(0,0,0,.20);
+            opacity:0; pointer-events:none; transition:all .3s ease; max-width:86vw; text-align:center; line-height:1.5; z-index:99; }
+.toast-tip.show{ opacity:1; transform:translate(-50%,0); }
+
+/* ===== 结算说明（折叠在底部，非必须时不撑满屏） ===== */
+
+.settlement-panel{ display:none; position:absolute; left:8px; right:8px; bottom:78px; z-index:7;
+                   background:rgba(255,253,247,.96); border-radius:12px; padding:12px 14px;
+                   box-shadow:0 6px 20px rgba(0,0,0,.12); border:1px solid #e9dfcd; font-size:12px; color:var(--ink); }
+.settlement-panel.show{ display:block; }
+.settlement-item{ display:flex; gap:6px; margin-bottom:6px; }
+.settlement-item:last-child{ margin-bottom:0; }
+.settlement-item .icon{ flex:0 0 18px; text-align:center; }
+.settlement-item .text{ flex:1 1 auto; line-height:1.45; }
+.settlement-note{ margin-top:2px; font-size:11px; color:var(--ink-soft); }
+.settlement-banner{ margin-bottom:6px; padding:5px 8px; border-radius:6px; background:#fff7e6; border:1px solid #ffd591; color:#8a5a00; font-size:12px; font-weight:600; text-align:center; }
+
+@media (max-width:390px){
+  .frame .pic{ width:200px; height:248px; }
+  .vase-area{ left:10px; top:190px; }
+  .vase-area img{ width:auto; height:120px; }
+  .gift-box{ right:10px; top:166px; width:122px; }
+  .photo-strip .th{ width:70px; }
+  .photo-strip .th .pic{ height:62px; }
+}
+</style>
+<!-- 百度站长自动推送：页面被访问时自动把链接推给百度，加速收录（2026-10-26 加） -->
+<script>
+(function(){
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  if (curProtocol === 'https') { bp.src = 'https://zz.bdstatic.com/linksubmit/push.js'; }
+  else { bp.src = 'http://push.zhanzhang.baidu.com/push.js'; }
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+<script>var _hmt = _hmt || [];(function() {var hm = document.createElement("script");hm.src = "https://hm.baidu.com/hm.js?394ad0b2e88f75e48bd53af786c4e03b1";var s = document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm, s);})();</script>
+</head><body>
+
+<div class="screen-wrap">
+<div class="screen">
+
+<!-- ===== 看望仪式感 ===== -->
+<div class="visit-ritual">
+  <div class="greeting" id="greetingText">你来了，她一直在等你...</div>
+  <div class="visit-time">看望时间：<span id="visitTime"></span></div>
+</div>
+
+<!-- ===== 顶部栏 ===== -->
+<div class="topbar">
+  <b>看望她</b>
+  <span>看望中</span>
+  <button class="leave-link" onclick="openFarewell()">我该走了</button>
+</div>
+
+<!-- ===== 场景区 ===== -->
+<div class="stage">
+  <div class="wall-bg"></div>
+  <div class="desk"></div>
+
+  <!-- 金相框 -->
+  <div class="frame">
+    <div class="inner">
+      <img class="pic" id="mainPhoto" src="assets/img/main-portrait-public.png" alt="她的照片">
+    </div>
+  </div>
+
+  <!-- 瓶花 / 影子 -->
+  <div class="vase-shadow"></div>
+  <div class="vase-area" id="vaseBox">
+    <img id="vaseImg" src="assets/img/瓶花_候选1_粉牡丹玻璃瓶.png" alt="桌上的瓶花">
+  </div>
+
+  <!-- 心意金木箱 -->
+  <div class="gift-box">
+    <div class="slot"></div>
+    <div class="label">她账上的心意金</div>
+    <div class="amount"><span id="balanceNum">100</span> 万</div>
+    <div class="sub">一分一分，记在她账上（演示记账）</div>
+  </div>
+
+  <!-- 花收到标签 -->
+  <div class="flower-tag">她收到 <b id="flowerCount">1</b> 支花</div>
+
+  <!-- 结算说明面板（入口按钮在照片墙底部左格） -->
+  <div class="settlement-panel" id="settlementPanel">
+    <div class="settlement-banner">演示记账 · 本页不涉及任何真实支付，不具备储值或提现功能</div>
+    <div class="settlement-item"><span class="icon">💰</span><span class="text">心意金：1 点心意 = 1 万心意金，记在她名下</span></div>
+    <div class="settlement-item"><span class="icon">🌸</span><span class="text">献花：5 点心意/支（与样板间一致），献好就在桌上那只瓶里（献多少支都收，桌面永远只这一只瓶）</span></div>
+    <div class="settlement-item"><span class="icon">🧾</span><span class="text">先挑后记：加入清单 → 去记下 → 确认这份心意（全程演示记账，不涉及任何支付）</span></div>
+    <div class="settlement-note">记账方式与样板间一致 · 演示期模拟到账。心意金是本页内的演示记账，不是真实资金账户，不具备支付、储值或提现功能。</div>
+  </div>
+
+  <!-- 留言板 -->
+  <div class="msg-panel" id="msgPanel">
+    <textarea id="messageInput" placeholder="写下你想对她说的话..." rows="2"></textarea>
+    <div class="msg-history-head" id="msgHistoryHead">她收到的思念</div>
+    <div class="msg-history" id="msgHistory"></div>
+    <div class="msg-actions">
+      <button class="msg-send" onclick="submitMessage()">发送</button>
+      <button class="msg-cancel" onclick="closeMsgPanel()">取消</button>
+    </div>
+  </div>
+
+  <!-- 对话面板 -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="chat-title">🌸 她收到了你的话...</div>
+      <div class="chat-subtitle">温暖对话，静中有动</div>
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chatInput" class="chat-input" placeholder="写下你想对奶奶说的话..." rows="2"></textarea>
+    </div>
+    <div class="chat-actions">
+      <button class="chat-send" onclick="submitChat()">发送</button>
+      <button class="chat-cancel" onclick="closeChatPanel()">关闭</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+  </div>
+
+  <!-- 照片墙 -->
+  <div class="photo-strip">
+    <div class="lbl">她的照片 · <span id="wallCount">10</span> 张 · 点击照片可放大</div>
+    <div class="thumbs" id="pastStrip">
+      <div class="th active" onclick="openPhotoLightbox('assets/img/main-portrait-public.png')">
+        <div class="pic" style="background-image:url(assets/img/main-portrait-public.png)"></div>
+        <small>她的样子</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_1.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_1.jpg)"></div>
+        <small>藤椅时光</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_2.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_2.jpg)"></div>
+        <small>品茶时光</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_3.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_3.jpg)"></div>
+        <small>花园漫步</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_4.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_4.jpg)"></div>
+        <small>书香时光</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_5.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_5.jpg)"></div>
+        <small>笔墨时光</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_6.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_6.jpg)"></div>
+        <small>喂雀清晨</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_7.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_7.jpg)"></div>
+        <small>织围巾</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_8.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_8.jpg)"></div>
+        <small>侍弄盆景</small>
+      </div>
+      <div class="th" onclick="openPhotoLightbox('assets/img/elderly_photo_9.jpg')">
+        <div class="pic" style="background-image:url(assets/img/elderly_photo_9.jpg)"></div>
+        <small>读报午后</small>
+      </div>
+    </div>
+    <!-- 对称双键：左格=心意说明（原思念键位置）· 右格=把你的思念写下来（对齐底栏"写留言"） -->
+    <div class="strip-actions">
+      <button type="button" class="strip-btn" onclick="toggleSettlement()">心意说明 ℹ️</button>
+      <div class="col"></div>
+      <button type="button" class="strip-btn" onclick="openMsgPanel()">✎ 把你的思念写下来</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 照片放大查看层 ===== -->
+<div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
+  <div class="box">
+    <img id="lightboxImg" src="" alt="放大的照片">
+    <div class="cap" id="lightboxCap"></div>
+    <div class="hint">再点一下关闭</div>
+  </div>
+</div>
+
+<!-- ===== 底部操作栏 ===== -->
+<div class="bottombar">
+  <div class="stepper pri">
+    <button type="button" class="pm" aria-label="减少" onclick="bumpFlower(-1)">−</button>
+    <button type="button" class="sv" id="flowerBtn" onclick="cartFlower()">献 <b>1</b> 支花</button>
+    <button type="button" class="pm" aria-label="增加" onclick="bumpFlower(1)">＋</button>
+  </div>
+  <div class="stepper">
+    <button type="button" class="pm" aria-label="减少" onclick="bumpXinyi(-1)">−</button>
+    <button type="button" class="sv" id="xinyiBtn" onclick="cartXinyi()">添 <b>1</b> 万心意金</button>
+    <button type="button" class="pm" aria-label="增加" onclick="bumpXinyi(1)">＋</button>
+  </div>
+  <button onclick="openMsgPanel()">💌 写封信</button>
+  <button onclick="openChatPanel()">💬 说句话</button>
+</div>
+
+</div><!-- /.screen -->
+</div><!-- /.screen-wrap -->
+
+<!-- ===== 购物清单条（浮动结算入口 · 与样板间一致） ===== -->
+<div class="cart-bar" id="cartBar">
+  <span class="cart-info" id="cartInfo"></span>
+  <span class="demo-flag">演示</span>
+  <button type="button" class="cart-checkout" onclick="openCheckout()">记下这份心意</button>
+</div>
+
+<!-- ===== 付款结算单 ===== -->
+<div class="pay-sheet" id="paySheet">
+  <div class="pay-card">
+    <p class="pay-title">心意清单<span class="demo-tag">演示</span></p>
+    <div class="pay-list" id="payList"></div>
+    <p class="pay-amount">合计 <b id="payAmount"></b></p>
+    <button type="button" class="pay-ok" onclick="confirmPay()">记下这份心意（演示）</button>
+    <br><button type="button" class="pay-cancel" onclick="cancelPay()">取消</button>
+    <small class="pay-note">本页面为演示版，不会发起任何真实支付，也不会产生扣款。<br>金额仅用于展示效果，心意金不是真实资金账户。</small>
+  </div>
+</div>
+
+<!-- ===== 告别层 ===== -->
+<div class="farewell-mask" id="farewellMask">
+  <div class="farewell-card">
+    <div class="fw-eyebrow">跟她说一声</div>
+    <div class="fw-main" id="farewellText"></div>
+    <div class="fw-sub" id="farewellSub"></div>
+    <button type="button" class="pay-ok" onclick="closeFarewell()">下次再来看她</button>
+    <br><button type="button" class="pay-cancel" onclick="exitVisit()">退出页面</button>
+  </div>
+</div>
+
+<!-- ===== 提示条 ===== -->
+<div class="toast-tip" id="toastTip"></div>
+
+<script>
+/* ============================================================
+   记账方式与样板间 sample-home.html 完全一致：
+   心意金 1 点 = 1 万，记在她名下，存 sessionStorage（演示记账，不涉及真实资金）；
+   献花是"礼物"，献好就在桌上那只瓶里（献多少支都收，桌面永远只这一只瓶）。
+   ============================================================ */
+var CLIENT_ID   = 'sample';
+var XINYI_KEY   = 'xinyi_' + CLIENT_ID;        /* 样板间同一个键 */
+var BALANCE_INIT = 100;                        /* 样板间同一起始值 */
+
+// 照片故事数据
+var photoStories = {
+  'assets/img/main-portrait-public.png': '这就是她现在的样子，一直好好的，别惦记。',
+  'assets/img/elderly_photo_1.jpg': '藤椅坐久了会咯吱响，她不换，说旧家伙什被它坐熟了。',
+  'assets/img/elderly_photo_2.jpg': '茶她总泡得偏浓，说淡了跟喝水一样，没意思。',
+  'assets/img/elderly_photo_3.jpg': '早上不吃早饭，也得先绕着院子转一圈。',
+  'assets/img/elderly_photo_4.jpg': '一本书她能看半个月，看到好处要念出声来。',
+  'assets/img/elderly_photo_5.jpg': '一笔一画，写下她这一生的安稳。',
+  'assets/img/elderly_photo_6.jpg': '院子里喂鸽子，她最有耐心。',
+  'assets/img/elderly_photo_7.jpg': '一针一线，她织了又拆，拆了又织。',
+  'assets/img/elderly_photo_8.jpg': '阳台上的花花草草，都是她一手养大的。',
+  'assets/img/elderly_photo_9.jpg': '每天的报纸，她都从头读到尾。'
+};
+var WALL_MAX = 10;  /* 照片墙最多 10 张 */
+
+// 献花消息（{n} 会替换成实际支数）
+var flowerMessages = [
+  '花收到了，{n} 支都插在那只瓶里，她抬头就能看见',
+  '{n} 支花在瓶中绽放，就像你们的回忆一样美好',
+  '她看到了这 {n} 支花，想起了和你在一起的日子',
+  '{n} 支花静静开着，她在这儿的桌上，抬头就能看见'
+];
+
+// 心意金消息（{n} 会替换成实际万数）
+var xinyiMessages = [
+  '你添上了 {n} 万心意金，她一定会感受到你的心意',
+  '{n} 万心意金记上了账，她这儿的日子越过越妥帖',
+  '这份 {n} 万的心意，她会永远记得',
+  '你为她添置了 {n} 万，让她生活得更好',
+  '心意不在多少，{n} 万都是深深的牵挂'
+];
+
+function getBalance(){
+  var v = parseInt(sessionStorage.getItem(XINYI_KEY), 10);
+  return isNaN(v) ? BALANCE_INIT : v;
+}
+function setBalance(v){ sessionStorage.setItem(XINYI_KEY, String(v)); }
+
+var FLOWER_KEY = 'xinyi_flowers_' + CLIENT_ID;
+function getFlowers(){
+  var v = parseInt(sessionStorage.getItem(FLOWER_KEY), 10);
+  return isNaN(v) ? 1 : v;
+}
+function setFlowers(v){ sessionStorage.setItem(FLOWER_KEY, String(v)); }
+
+function showToast(text){
+  var t = document.getElementById('toastTip');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ t.classList.remove('show'); }, 4200);
+}
+
+// 初始化看望时间
+function initVisitTime() {
+  var now = new Date();
+  var timeString = now.toLocaleString('zh-CN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  document.getElementById('visitTime').textContent = timeString;
+}
+
+// 根据时间显示不同的问候语
+function updateGreeting() {
+  var hour = new Date().getHours();
+  var greetingText = document.getElementById('greetingText');
+  if (hour < 6) greetingText.textContent = '夜深了，你还在想着她...';
+  else if (hour < 12) greetingText.textContent = '早上好，来看看她吧...';
+  else if (hour < 18) greetingText.textContent = '下午好，她一直在等你...';
+  else greetingText.textContent = '晚上好，来看看她吧...';
+}
+
+// ===== ± 数量选择（看望者自选多份） =====
+var flowerSel = 1;                    // 本次要献的花支数
+var xinyiSel  = 1;                    // 本次要添的心意金（万）
+var FLOWER_MAX = 99, XINYI_MAX = 100; // 上限防误点
+var FLOWER_PRICE = 5;                 // 与样板间一致：一支鲜花 5 点心意（1 点心意 = 1 万心意金）
+function renderSteppers(){
+  document.querySelector('#flowerBtn b').textContent = flowerSel;
+  document.querySelector('#xinyiBtn b').textContent  = xinyiSel;
+}
+function bumpFlower(d){
+  flowerSel = Math.min(FLOWER_MAX, Math.max(1, flowerSel + d));
+  renderSteppers();
+}
+function bumpXinyi(d){
+  xinyiSel = Math.min(XINYI_MAX, Math.max(1, xinyiSel + d));
+  renderSteppers();
+}
+function fillMsg(tpl, n){ return tpl.replace(/\{n\}/g, n); }
+
+/* ===== 购物清单：先挑选加入，最后统一结算支付（与样板间一致） ===== */
+var CART_KEY = 'xinyi_cart_' + CLIENT_ID;
+function getCart(){
+  try { return JSON.parse(sessionStorage.getItem(CART_KEY)) || {flowers:0, xinyi:0}; }
+  catch(e){ return {flowers:0, xinyi:0}; }
+}
+function saveCart(c){ sessionStorage.setItem(CART_KEY, JSON.stringify(c)); }
+function cartTotal(){ var c = getCart(); return c.flowers * FLOWER_PRICE + c.xinyi; }
+function cartCount(){ var c = getCart(); var n = 0; if (c.flowers) n++; if (c.xinyi) n++; return n; }
+function renderCart(){
+  var bar = document.getElementById('cartBar');
+  var n = cartCount();
+  if (n === 0){ bar.style.display = 'none'; return; }
+  var c = getCart();
+  var parts = [];
+  if (c.flowers) parts.push('献花 ' + c.flowers + ' 支');
+  if (c.xinyi)   parts.push('心意金 ' + c.xinyi + ' 万');
+  bar.style.display = 'flex';
+  document.getElementById('cartInfo').innerHTML =
+    parts.join(' · ') + ' · 合计 <b>' + cartTotal() + ' 点</b>';
+}
+function flashAdded(btnId, label){
+  var b = document.getElementById(btnId), sv = b.querySelector('b');
+  var old = b.innerHTML;
+  b.innerHTML = '✓ ' + label;
+  setTimeout(function(){ b.innerHTML = old; renderSteppers(); }, 1100);
+}
+// 献花 → 加入清单
+function cartFlower(){
+  var c = getCart(); c.flowers += flowerSel; saveCart(c);
+  renderCart();
+  flashAdded('flowerBtn', '已加入 ' + flowerSel + ' 支');
+}
+// 心意金 → 加入清单
+function cartXinyi(){
+  var c = getCart(); c.xinyi += xinyiSel; saveCart(c);
+  renderCart();
+  flashAdded('xinyiBtn', '已加入 ' + xinyiSel + ' 万');
+}
+// 结算单
+function openCheckout(){
+  if (!cartCount()) return;
+  var c = getCart(), html = '';
+  if (c.flowers) html += '<div class="pay-row"><span class="p-name">🌸 献花 ' + c.flowers + ' 支（放进桌上那只瓶）</span><span class="p-price">' + (c.flowers * FLOWER_PRICE) + ' 点</span></div>';
+  if (c.xinyi)   html += '<div class="pay-row"><span class="p-name">💰 心意金 ' + c.xinyi + ' 万（送到她账上）</span><span class="p-price">' + c.xinyi + ' 点</span></div>';
+  document.getElementById('payList').innerHTML = html;
+  document.getElementById('payAmount').textContent = cartTotal() + ' 点';
+  document.getElementById('paySheet').classList.add('show');
+}
+function cancelPay(){
+  document.getElementById('paySheet').classList.remove('show');
+}
+// 确认心意：全部记上（演示记账，不涉及支付）
+function confirmPay(){
+  document.getElementById('paySheet').classList.remove('show');
+  var c = getCart();
+  if (c.flowers){
+    setFlowers(getFlowers() + c.flowers);
+    var vase = document.getElementById('vaseBox');
+    vase.classList.add('pop');
+    setTimeout(function(){ vase.classList.remove('pop'); }, 380);
+  }
+  if (c.xinyi) setBalance(getBalance() + c.xinyi);
+  renderGift();
+  saveCart({flowers:0, xinyi:0});
+  renderCart();
+  var msg = [];
+  if (c.flowers) msg.push(c.flowers + ' 支花已插进她桌上的瓶里');
+  if (c.xinyi)   msg.push(c.xinyi + ' 万心意金已记在她账上');
+  showToast(msg.length ? ('心意已送达：' + msg.join('，') + '。') : '已记下这份心意。');
+}
+
+// 渲染
+function renderGift(){
+  var n = getFlowers();
+  document.getElementById('flowerCount').textContent = n;
+  document.getElementById('balanceNum').textContent  = getBalance();
+  document.getElementById('vaseImg').src =
+    (n <= 3) ? 'assets/img/瓶花_单支.png' : (n <= 9) ? 'assets/img/瓶花_候选1_粉牡丹玻璃瓶.png' : 'assets/img/瓶花_满瓶.png';
+}
+
+// 点击照片墙：直接放大查看，不更换主照片
+function openPhotoLightbox(src){
+  var lb = document.getElementById('photoLightbox');
+  document.getElementById('lightboxImg').src = src;
+  var storyText = photoStories[src] || '这张照片，是她平常日子里的一张。';
+  document.getElementById('lightboxCap').textContent = storyText;
+  lb.classList.add('show');
+}
+function closePhotoLightbox(){
+  document.getElementById('photoLightbox').classList.remove('show');
+}
+
+// 切换主照片（保留函数，照片墙已不再调用）
+function switchMainPhoto(el, src){
+  var photo = document.getElementById('mainPhoto');
+  var frame = photo.parentNode.parentNode;
+  frame.style.transition = 'opacity .22s ease';
+  frame.style.opacity = '0.35';
+  setTimeout(function(){
+    photo.src = src;
+    frame.style.opacity = '1';
+  }, 200);
+
+  // 更新故事文字（保留在面板中供查看）
+  var storyText = photoStories[src] || '这张照片，是她平常日子里的一张。';
+  // 显示为toast，简洁
+  showToast(storyText);
+
+  var thumbs = document.querySelectorAll('.photo-strip .th');
+  for (var i = 0; i < thumbs.length; i++) thumbs[i].classList.remove('active');
+  if (el) el.classList.add('active');
+}
+
+// 留言板（思念长期保留 + 可翻看）
+var MSG_KEY = '***';
+function loadMessages(){
+  try{ return JSON.parse(localStorage.getItem(MSG_KEY)) || []; }catch(e){ return []; }
+}
+function saveMessages(list){
+  try{ localStorage.setItem(MSG_KEY, JSON.stringify(list)); }catch(e){}
+}
+function renderMsgHistory(){
+  var list = loadMessages();
+  var box = document.getElementById('msgHistory');
+  var head = document.getElementById('msgHistoryHead');
+  box.innerHTML = '';
+  if (!list.length){ head.classList.remove('show'); box.classList.remove('show'); return; }
+  head.textContent = '她收到的思念 · ' + list.length + ' 条（最新的在最上面）';
+  head.classList.add('show'); box.classList.add('show');
+  // 最新在前，方便翻看
+  for (var i = list.length - 1; i >= 0; i--){
+    var item = document.createElement('div'); item.className = 'mi';
+    var t = document.createElement('div'); t.className = 't'; t.textContent = list[i].text;
+    var d = document.createElement('div'); d.className = 'd'; d.textContent = list[i].time;
+    item.appendChild(t); item.appendChild(d); box.appendChild(item);
+  }
+}
+function openMsgPanel(){
+  renderMsgHistory();
+  document.getElementById('msgPanel').classList.add('show');
+}
+function closeMsgPanel(){
+  document.getElementById('msgPanel').classList.remove('show');
+  document.getElementById('messageInput').value = '';
+}
+function submitMessage() {
+  var msgInput = document.getElementById('messageInput');
+  var message = msgInput.value.trim();
+  if (!message) {
+    showToast('请写下你想说的话...');
+    return;
+  }
+  var list = loadMessages();
+  list.push({ text: message, time: new Date().toLocaleString('zh-CN') });
+  saveMessages(list);
+  msgInput.value = '';
+  renderMsgHistory();
+  var box = document.getElementById('msgHistory');
+  box.scrollTop = 0;
+  showToast('留言已收好，她一定能感受到你的心意...');
+}
+
+// 结算说明
+function toggleSettlement(){
+  var p = document.getElementById('settlementPanel');
+  p.classList.toggle('show');
+}
+
+// ===== 对话功能 =====
+var CHAT_KEY = 'echolane_chat_history';
+var grandmaResponses = [
+  '乖孩子，奶奶也想着你呢，你忙你的，别总惦记我',
+  '是啊，阳光暖洋洋的，就像你小时候在我身边一样',
+  '今天天气真好，要不要出来走走？',
+  '你最近工作忙吗？要注意身体啊',
+  '奶奶挺好的，你别担心，好好照顾自己',
+  '想吃什么了？奶奶给你做',
+  '你小时候最喜欢吃我做的红烧肉',
+  '最近有没有好好吃饭？别总吃外卖',
+  '奶奶在这儿一切都好，你放心工作',
+  '记得按时睡觉，别熬夜太晚',
+  '你小时候总爱缠着我讲故事',
+  '现在长大了，要学会照顾自己',
+  '奶奶在这儿过得很好，你别惦记',
+  '有空多回来看看，奶奶想你',
+  '要注意身体，别太累了'
+];
+
+function loadChatHistory(){
+  try{ return JSON.parse(localStorage.getItem(CHAT_KEY)) || []; }catch(e){ return []; }
+}
+
+function saveChatHistory(list){
+  try{ localStorage.setItem(CHAT_KEY, JSON.stringify(list)); }catch(e){}
+}
+
+function renderChatHistory(){
+  var list = loadChatHistory();
+  var box = document.getElementById('chatMessages');
+  box.innerHTML = '';
+  if (!list.length) return;
+  // 最新在前
+  for (var i = list.length - 1; i >= 0; i--){
+    var item = document.createElement('div');
+    item.className = 'chat-message ' + (list[i].type === 'user' ? 'user' : 'grandma');
+    var content = document.createElement('div');
+    content.className = 'chat-message-content';
+    content.textContent = list[i].text;
+    var time = document.createElement('div');
+    time.className = 'chat-message-time';
+    time.textContent = list[i].time;
+    item.appendChild(content);
+    item.appendChild(time);
+    box.appendChild(item);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+function openChatPanel(){
+  renderChatHistory();
+  document.getElementById('chatPanel').classList.add('show');
+  document.getElementById('chatInput').focus();
+}
+
+function closeChatPanel(){
+  document.getElementById('chatPanel').classList.remove('show');
+  document.getElementById('chatInput').value = '';
+}
+
+function generateGrandmaResponse(userMessage){
+  var responses = grandmaResponses;
+  var response = responses[Math.floor(Math.random() * responses.length)];
+  
+  // 根据用户消息内容调整回复
+  if (userMessage.includes('天气') || userMessage.includes('晴')) {
+    response = '今天天气真好，要不要出来走走？';
+  } else if (userMessage.includes('工作') || userMessage.includes('忙')) {
+    response = '你最近工作忙吗？要注意身体啊';
+  } else if (userMessage.includes('吃饭') || userMessage.includes('吃')) {
+    response = '你小时候最喜欢吃我做的红烧肉';
+  } else if (userMessage.includes('睡觉') || userMessage.includes('累')) {
+    response = '要注意身体，别太累了';
+  } else if (userMessage.includes('想你') || userMessage.includes('惦记')) {
+    response = '奶奶在这儿一切都好，你放心工作';
+  } else if (userMessage.includes('回家') || userMessage.includes('看看')) {
+    response = '有空多回来看看，奶奶想你';
+  }
+  
+  return response;
+}
+
+function submitChat(){
+  var chatInput = document.getElementById('chatInput');
+  var message = chatInput.value.trim();
+  if (!message) {
+    showToast('请写下你想说的话...');
+    return;
+  }
+  
+  // 保存用户消息
+  var history = loadChatHistory();
+  history.push({ type: 'user', text: message, time: new Date().toLocaleString('zh-CN') });
+  
+  // 生成并保存奶奶回复
+  var grandmaResponse = generateGrandmaResponse(message);
+  history.push({ type: 'grandma', text: grandmaResponse, time: new Date().toLocaleString('zh-CN') });
+  
+  saveChatHistory(history);
+  
+  // 清空输入框
+  chatInput.value = '';
+  
+  // 重新渲染对话历史
+  renderChatHistory();
+  
+  showToast('奶奶收到你的话了...');
+}
+
+// ===== 告别卡功能 =====
+function openFarewell() {
+  document.getElementById('farewellMask').classList.add('show');
+  document.getElementById('farewellText').textContent = '我该走了';
+  document.getElementById('farewellSub').textContent = '下次再来看她';
+}
+
+function closeFarewell() {
+  document.getElementById('farewellMask').classList.remove('show');
+}
+
+function exitVisit() {
+  if (confirm('确定要退出看望吗？')) {
+    window.location.href = 'index.html';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderGift();
+  renderSteppers();
+  renderCart();
+  initVisitTime();
+  updateGreeting();
+  setInterval(updateGreeting, 60000);
+});
+</script>
+
+/* ===== 告别卡样式 ===== */
+.farewell-mask{ position:fixed; inset:0; z-index:130; display:none; align-items:center; justify-content:center; background:rgba(28,22,16,.78); }
+.farewell-mask.show{ display:flex; }
+.farewell-card{ width:min(400px,92vw); background:var(--cream); border-radius:18px; border-top:3px solid var(--gold);
+                padding:30px 26px 24px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.4); }
+.fw-eyebrow{ font-size:13px; letter-spacing:3px; color:var(--ink-soft); margin-bottom:12px; }
+.fw-main{ font-size:19px; color:var(--ink); line-height:1.8; letter-spacing:.5px; margin-bottom:10px; }
+.fw-sub{ font-size:13px; color:var(--ink-soft); line-height:1.7; margin-bottom:20px; }
+
+/* ===== 底部操作栏 ===== */
+.bottombar{ flex:0 0 80px; display:flex; align-items:center; gap:16px; padding:0 28px;
+            background:rgba(255,255,255,.88); border-top:1px solid #e9dfcd; z-index:5; }
+.bottombar button{ flex:1 1 0; padding:16px 8px; font-size:16px; border-radius:999px; border:1px solid #d9cbb4;
+                   background:#fff; color:var(--ink); letter-spacing:.5px; font-family:inherit; cursor:pointer; transition:all .2s; }
+.bottombar button:hover{ background:#f5f0e6; }
+.bottombar button.pri{ background:var(--green); border-color:var(--green); color:#f7fbf9; }
+.bottombar button.pri:hover{ background:#24503f; }
+
+/* ===== 带 ± 数量的按键（献花 / 心意金） ===== */
+.stepper{ flex:1 1 0; display:flex; align-items:stretch; border-radius:999px; overflow:hidden;
+          border:1px solid #d9cbb4; background:#fff; }
+.stepper.pri{ background:var(--green); border-color:var(--green); }

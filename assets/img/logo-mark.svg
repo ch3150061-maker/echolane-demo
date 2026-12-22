@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g transform="translate(51.2,51.2) scale(0.9)">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2e3a34"/><stop offset="1" stop-color="#2e5a4a"/>
+</linearGradient>
+<radialGradient id="doorglow" cx="512" cy="590" r="300" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#d9b46a" stop-opacity="0.42"/>
+<stop offset="0.55" stop-color="#d9b46a" stop-opacity="0.14"/>
+<stop offset="1" stop-color="#d9b46a" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="softglow" cx="512" cy="590" r="320" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#d9b46a" stop-opacity="0.20"/>
+<stop offset="1" stop-color="#d9b46a" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1024" height="1024" rx="184" fill="url(#bg)"/>
+<ellipse cx="512" cy="600" rx="270" ry="310" fill="url(#doorglow)"/>
+<text x="512" y="770" font-size="710" text-anchor="middle" font-family="Weibei SC, Baoli SC, STSong, serif" font-weight="bold" fill="#d9b46a">闻</text>
+<circle cx="512" cy="512" r="464" fill="none" stroke="#d9b46a" stroke-opacity="0.95" stroke-width="29"/>
+<g transform="translate(770,770) rotate(5) scale(1.071)"><rect width="140" height="140" rx="18" fill="#c2453a"/><rect x="10" y="10" width="120" height="120" rx="12" fill="none" stroke="#faf9f4" stroke-opacity="0.55" stroke-width="5"/><text x="70" y="104" font-size="74" text-anchor="middle" font-family="Songti SC, serif" font-weight="bold" fill="#faf9f4">里</text></g>
+</g>
+</svg>
